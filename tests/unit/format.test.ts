@@ -16,16 +16,28 @@ describe("parseRupiah", () => {
   it.each([
     ["300000", 300_000],
     ["300.000", 300_000],
+    ["300,000", 300_000],
     [" 1.250.000 ", 1_250_000],
+    ["1,250,000", 1_250_000],
     ["0", 0],
   ])("reads %j", (input, expected) => {
     expect(parseRupiah(input)).toBe(expected);
   });
 
-  it.each(["", "   ", "abc", "-100", "300.00", "3000.000", "300,000", "1e5", "99999999999999999999"])(
-    "rejects %j",
-    (input) => {
-      expect(parseRupiah(input)).toBeNull();
-    },
-  );
+  it.each([
+    "",
+    "   ",
+    "abc",
+    "-100",
+    "300.00",
+    "300,00",
+    "3000.000",
+    "3000,000",
+    "1.250,000",
+    "1,250.000",
+    "1e5",
+    "99999999999999999999",
+  ])("rejects %j", (input) => {
+    expect(parseRupiah(input)).toBeNull();
+  });
 });
