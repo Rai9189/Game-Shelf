@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+
+# Next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# Testing
+/coverage
+/test-results/
+/playwright-report/
+
+# Environment files (the template is safe to commit)
+.env*
+!.env.example
+
+# Local database
+/data/*.db*
+
+# Vercel
+.vercel
+
+# Legacy Java build output and IDE files
+/legacy-java/out/
+/legacy-java/.idea/
+*.iml
+
+# Planning documents and their PDF generator: local only
+/docs/
+
+# Local notes, plans and rules (every .md except README)
+*.md
+!README.md
+
+# Local knowledge graph (graphify)
+graphify-out/
+
+# Claude Code and editor settings
+.claude/
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.pem
+.DS_Store
+Thumbs.db
