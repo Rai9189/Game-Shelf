@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Every text color pair below meets WCAG AA contrast. */
+:root {
+  color-scheme: light dark;
+
+  /* The same in both modes, so the store always looks familiar. */
+  --header: #232936;
+  --on-header: #f4f6fa;
+  --accent: #86d0ea;
+  --accent-hover: #a3dcf0;
+  --accent-border: #1d212b;
+  --on-accent: #1d212b;
+
+  --background: #dde1e8;
+  --surface: #f5f7fa;
+  --text: #1d212b;
+  --muted: #4f5766;
+  --divider: #c2c8d3;
+  --input-border: #6d7585;
+  --danger: #a01a14;
+  --focus: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #2f3543;
+    --surface: #3c4353;
+    --text: #f3f5f9;
+    --muted: #bac1ce;
+    --divider: #535b6d;
+    --input-border: #99a1b1;
+    --danger: #ffaaa2;
+  }
+}
+
+@theme inline {
+  --color-header: var(--header);
+  --color-on-header: var(--on-header);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-divider: var(--divider);
+  --color-input-border: var(--input-border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-border: var(--accent-border);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+}
+
+/* The header is dark in both modes. */
+.site-header {
+  --focus: var(--on-header);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
