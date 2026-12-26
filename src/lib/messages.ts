@@ -8,11 +8,26 @@ export const messages = {
     sell: "Sell a Game",
     history: "History",
   },
-  preview: {
-    note: "The full catalog is on its way. Here are a few games from the shelf.",
-    samplesTitle: "Button and message samples",
-    buy: "Buy",
-    error: "You need Rp50.000 more.",
+  catalog: {
+    search: "Search",
+    console: "Console",
+    genre: "Genre",
+    all: "All",
+    sort: "Sort by",
+    sorts: {
+      title: "Title",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low",
+      "year-desc": "Newest release",
+    },
+    count: (count: number) => (count === 1 ? "1 game" : `${count} games`),
+    clear: "Clear filters",
+    empty: "No games match your search.",
+    loading: "Loading games",
+  },
+  error: {
+    title: "We couldn't load the data.",
+    retry: "Try again",
   },
   game: {
     inStock: (stock: number) => `${stock} in stock`,
