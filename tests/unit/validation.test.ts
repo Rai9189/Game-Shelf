@@ -22,13 +22,13 @@ describe("buyGameSchema", () => {
 
   it.each(["", "abc", "0", "-5", "300.00", undefined, null])("rejects cash %j", (cash) => {
     const result = buyGameSchema.safeParse({ ...buy, cash });
-    expect(errorFor(result, "cash")).toBe("Masukkan nominal, misalnya 300.000.");
+    expect(errorFor(result, "cash")).toBe("Enter an amount, such as 300.000.");
   });
 
   it("limits the cash amount", () => {
     expect(buyGameSchema.safeParse({ ...buy, cash: "1.000.000.000" }).success).toBe(true);
     const result = buyGameSchema.safeParse({ ...buy, cash: "1.000.000.001" });
-    expect(errorFor(result, "cash")).toBe("Nominal maksimal Rp1.000.000.000.");
+    expect(errorFor(result, "cash")).toBe("Enter Rp1.000.000.000 or less.");
   });
 
   it.each(["0", "-1", "1.5", "abc", ""])("rejects gameId %j", (gameId) => {
@@ -61,6 +61,12 @@ describe("sellGameSchema", () => {
   ])("rejects %s = %j with a message on that field", (field, value) => {
     const result = sellGameSchema.safeParse({ ...sell, [field]: value });
     expect(errorFor(result, field)).toBeTruthy();
+  });
+
+  it("explains a missing release year", () => {
+    const result = sellGameSchema.safeParse({ ...sell, releaseYear: null });
+    const maxYear = new Date().getFullYear() + 1;
+    expect(errorFor(result, "releaseYear")).toBe(`Enter a year from 1970 to ${maxYear}.`);
   });
 
   it("accepts the release year limits", () => {

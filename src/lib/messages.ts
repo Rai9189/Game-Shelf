@@ -18,4 +18,15 @@ export const messages = {
     inStock: (stock: number) => `${stock} in stock`,
     soldOut: "Sold out",
   },
+  validation: {
+    amount: "Enter an amount, such as 300.000.",
+    amountTooLarge: (max: string) => `Enter ${max} or less.`,
+    titleRequired: "Enter the game title.",
+    titleTooLong: "Use 100 characters or fewer for the title.",
+    publisherRequired: "Enter the publisher.",
+    publisherTooLong: "Use 100 characters or fewer for the publisher.",
+    console: "Choose a console.",
+    genre: "Choose a genre.",
+    releaseYear: (min: number, max: number) => `Enter a year from ${min} to ${max}.`,
+  },
 };
