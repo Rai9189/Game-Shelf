@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { BackToCatalog } from "@/components/back-to-catalog";
 import { messages } from "@/lib/messages";
 
 export default function NotFound() {
@@ -6,9 +6,9 @@ export default function NotFound() {
     <main className="mx-auto max-w-5xl px-4 py-16 text-center">
       <h1 className="text-[28px] font-semibold">{messages.notFound.title}</h1>
       <p className="mt-2 text-muted">{messages.notFound.description}</p>
-      <Link href="/" className="mt-4 inline-flex min-h-11 items-center underline">
-        {messages.nav.backToCatalog}
-      </Link>
+      <div className="mt-4">
+        <BackToCatalog />
+      </div>
     </main>
   );
 }
