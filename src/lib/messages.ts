@@ -42,6 +42,17 @@ export const messages = {
     released: "Released",
     loading: "Loading game",
   },
+  buy: {
+    cash: "Your cash",
+    submit: "Buy",
+    complete: "Purchase complete.",
+    change: (change: string) => `Your change is ${change}.`,
+    browse: "Browse more games",
+    shortage: (shortage: string) => `You need ${shortage} more.`,
+    priceChanged: (price: string) => `The price is now ${price}. Press Buy again to accept it.`,
+    soldOut: "Sorry, this game just sold out.",
+    unexpected: "We couldn't complete your purchase. Try again.",
+  },
   validation: {
     amount: "Enter an amount, such as 300.000.",
     amountTooLarge: (max: string) => `Enter ${max} or less.`,

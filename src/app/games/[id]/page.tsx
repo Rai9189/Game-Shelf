@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache, Suspense } from "react";
+import { BackToCatalog } from "@/components/back-to-catalog";
+import { BuyForm } from "@/components/buy-form";
 import { ConsoleSpine } from "@/components/console-spine";
 import { getGame } from "@/db/queries";
 import { db } from "@/db/store";
@@ -27,9 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function GamePage({ params }: Props) {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <Link href="/" className="inline-flex min-h-11 items-center underline">
-        {messages.nav.backToCatalog}
-      </Link>
+      <BackToCatalog />
       <Suspense fallback={<GameSkeleton />}>
         <GameDetails params={params} />
       </Suspense>
@@ -62,6 +61,7 @@ async function GameDetails({ params }: Pick<Props, "params">) {
             </div>
           ))}
         </dl>
+        <BuyForm game={{ id: game.id, price: game.price, stock: game.stock }} />
       </div>
     </article>
   );
@@ -73,7 +73,7 @@ function GameSkeleton() {
       <p className="sr-only">{text.loading}</p>
       <div
         aria-hidden="true"
-        className="mt-2 h-[278px] rounded-[10px] border border-divider bg-surface"
+        className="mt-2 h-[391px] rounded-[10px] border border-divider bg-surface"
       />
     </>
   );
