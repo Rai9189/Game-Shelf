@@ -18,7 +18,7 @@ const hades = {
   publisher: "Supergiant Games",
   releaseYear: 2020,
   price: 250_000,
-};
+} as const;
 
 let db: Database;
 

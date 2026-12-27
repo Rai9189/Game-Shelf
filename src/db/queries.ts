@@ -1,0 +1,41 @@
+import { and, asc, desc, eq, or, sql, type SQL } from "drizzle-orm";
+import type { CatalogFilters } from "@/lib/catalog";
+import type { Database } from "./client";
+import { games, type Game } from "./schema";
+
+const byTitle = [sql`${games.title} collate nocase`, asc(games.console)];
+
+const ORDER: Record<CatalogFilters["sort"], SQL[]> = {
+  title: byTitle,
+  "price-asc": [asc(games.price), ...byTitle],
+  "price-desc": [desc(games.price), ...byTitle],
+  "year-desc": [desc(games.releaseYear), ...byTitle],
+};
+
+/** Every word must appear in at least one column, so "witcher ps4" finds the PS4 version. */
+export function listGames(db: Database, filters: CatalogFilters): Promise<Game[]> {
+  const words = filters.q.split(" ").filter(Boolean);
+  return db
+    .select()
+    .from(games)
+    .where(
+      and(
+        ...words.map(matchesWord),
+        filters.console ? eq(games.console, filters.console) : undefined,
+        filters.genre ? eq(games.genre, filters.genre) : undefined,
+      ),
+    )
+    .orderBy(...ORDER[filters.sort]);
+}
+
+export async function getGame(db: Database, id: number): Promise<Game | undefined> {
+  const [game] = await db.select().from(games).where(eq(games.id, id));
+  return game;
+}
+
+function matchesWord(word: string) {
+  // % and _ are wildcards in LIKE, so they are escaped to be searched as text.
+  const pattern = `%${word.replace(/[\\%_]/g, "\\$&")}%`;
+  const columns = [games.title, games.console, games.genre, games.publisher, games.releaseYear];
+  return or(...columns.map((column) => sql`${column} like ${pattern} escape '\\'`));
+}

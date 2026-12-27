@@ -36,11 +36,13 @@ const releaseYearField = z.preprocess((input) => input ?? "", z.string()).transf
   return z.NEVER;
 });
 
+export const gameIdField = z
+  .string()
+  .regex(/^[1-9]\d{0,14}$/)
+  .transform(Number);
+
 export const buyGameSchema = z.object({
-  gameId: z
-    .string()
-    .regex(/^[1-9]\d{0,14}$/)
-    .transform(Number),
+  gameId: gameIdField,
   cash: rupiahField(MAX_CASH),
   expectedPrice: rupiahField(Number.MAX_SAFE_INTEGER),
 });

@@ -1,5 +1,6 @@
 import { desc, sql } from "drizzle-orm";
 import { check, index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { CONSOLES, GENRES } from "../lib/constants";
 
 /** One row is one title on one console. Stock 0 means sold out. */
 export const games = sqliteTable(
@@ -7,8 +8,8 @@ export const games = sqliteTable(
   {
     id: integer("id").primaryKey({ autoIncrement: true }),
     title: text("title").notNull(),
-    console: text("console").notNull(),
-    genre: text("genre").notNull(),
+    console: text("console", { enum: CONSOLES }).notNull(),
+    genre: text("genre", { enum: GENRES }).notNull(),
     publisher: text("publisher").notNull(),
     releaseYear: integer("release_year").notNull(),
     price: integer("price").notNull(),

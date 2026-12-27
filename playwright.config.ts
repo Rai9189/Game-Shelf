@@ -10,7 +10,9 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: `npm run start -- --port ${port}`,
+    // A separate database, so the tests never touch the local store.
+    command: `npm run db:migrate && npm run db:reset && npm run start -- --port ${port}`,
+    env: { DATABASE_URL: "file:./data/e2e.db", DATABASE_AUTH_TOKEN: "" },
     port,
     reuseExistingServer: false,
   },
