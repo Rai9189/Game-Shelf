@@ -7,6 +7,7 @@ export const messages = {
     catalog: "Catalog",
     sell: "Sell a Game",
     history: "History",
+    backToCatalog: "Back to catalog",
   },
   catalog: {
     search: "Search",
@@ -29,9 +30,17 @@ export const messages = {
     title: "We couldn't load the data.",
     retry: "Try again",
   },
+  notFound: {
+    title: "Page not found",
+    description: "This page or game doesn't exist.",
+  },
   game: {
-    inStock: (stock: number) => `${stock} in stock`,
-    soldOut: "Sold out",
+    stock: (stock: number) => (stock > 0 ? `${stock} in stock` : "Sold out"),
+    console: "Console",
+    genre: "Genre",
+    publisher: "Publisher",
+    released: "Released",
+    loading: "Loading game",
   },
   validation: {
     amount: "Enter an amount, such as 300.000.",

@@ -10,7 +10,7 @@ const instrumentSans = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title: messages.appName,
+  title: { default: messages.appName, template: `%s | ${messages.appName}` },
   description: messages.appDescription,
 };
 

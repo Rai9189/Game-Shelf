@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { migrate } from "drizzle-orm/libsql/migrator";
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
 import { createDatabase, type Database } from "@/db/client";
-import { listGames } from "@/db/queries";
+import { getGame, listGames } from "@/db/queries";
 import { games } from "@/db/schema";
 import { parseGamesCsv, seedGames } from "@/db/seed";
 import { parseCatalogFilters } from "@/lib/catalog";
@@ -79,5 +79,13 @@ describe("listGames", () => {
 
     const newest = (await find({ sort: "year-desc" })).map((game) => game.releaseYear);
     expect(newest).toEqual(newest.toSorted((a, b) => b - a));
+  });
+});
+
+describe("getGame", () => {
+  it("returns one game, or undefined when it does not exist", async () => {
+    const [game] = await find({ q: "witcher ps4" });
+    expect(await getGame(db, game.id)).toEqual(game);
+    expect(await getGame(db, 999_999)).toBeUndefined();
   });
 });

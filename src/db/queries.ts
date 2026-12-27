@@ -28,6 +28,11 @@ export function listGames(db: Database, filters: CatalogFilters): Promise<Game[]
     .orderBy(...ORDER[filters.sort]);
 }
 
+export async function getGame(db: Database, id: number): Promise<Game | undefined> {
+  const [game] = await db.select().from(games).where(eq(games.id, id));
+  return game;
+}
+
 function matchesWord(word: string) {
   // % and _ are wildcards in LIKE, so they are escaped to be searched as text.
   const pattern = `%${word.replace(/[\\%_]/g, "\\$&")}%`;
