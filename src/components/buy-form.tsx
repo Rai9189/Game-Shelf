@@ -7,6 +7,7 @@ import { buyGame, type BuyResult } from "@/app/actions";
 import type { Game } from "@/db/schema";
 import { formatRupiah } from "@/lib/format";
 import { messages } from "@/lib/messages";
+import { inputStyle, primaryButtonStyle } from "./styles";
 
 const text = messages.buy;
 
@@ -92,11 +93,11 @@ export function BuyForm({ game }: { game: Pick<Game, "id" | "price" | "stock"> }
           onChange={(event) => setCash(event.target.value)}
           aria-invalid={isCashWrong}
           aria-describedby={result ? `${id}-message` : undefined}
-          className="min-h-11 w-full min-w-0 max-w-60 rounded-[10px] border border-input-border bg-surface px-3 text-base tabular-nums aria-invalid:border-danger"
+          className={`${inputStyle} max-w-60 tabular-nums`}
         />
         <button
           disabled={isPending}
-          className="min-h-11 shrink-0 cursor-pointer rounded-[10px] border border-accent-border bg-accent px-6 font-semibold text-on-accent transition-colors duration-[120ms] hover:bg-accent-hover active:bg-accent disabled:cursor-default disabled:opacity-60"
+          className={primaryButtonStyle}
         >
           {text.submit}
         </button>
