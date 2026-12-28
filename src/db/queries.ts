@@ -33,6 +33,19 @@ export async function getGame(db: Database, id: number): Promise<Game | undefine
   return game;
 }
 
+/** One title on one console. Like the unique index, it ignores upper and lower case. */
+export function isSameGame({ title, console }: Pick<Game, "title" | "console">) {
+  return and(sql`${games.title} = ${title} collate nocase`, eq(games.console, console));
+}
+
+export async function findGame(
+  db: Database,
+  game: Pick<Game, "title" | "console">,
+): Promise<Game | undefined> {
+  const [found] = await db.select().from(games).where(isSameGame(game));
+  return found;
+}
+
 function matchesWord(word: string) {
   // % and _ are wildcards in LIKE, so they are escaped to be searched as text.
   const pattern = `%${word.replace(/[\\%_]/g, "\\$&")}%`;
