@@ -1,10 +1,13 @@
 "use server";
 
 import { buyGame as buyFromStore, type PurchaseResult } from "@/db/buy-game";
+import { findGame } from "@/db/queries";
+import { sellGame as sellToStore, type Sale } from "@/db/sell-game";
 import { db } from "@/db/store";
 import { formatRupiah } from "@/lib/format";
 import { messages } from "@/lib/messages";
-import { buyGameSchema } from "@/lib/validation";
+import { calculateResalePrice } from "@/lib/store-rules";
+import { buyGameSchema, sellGameSchema } from "@/lib/validation";
 
 type Refusal = Extract<PurchaseResult, { ok: false }>;
 
@@ -52,4 +55,71 @@ function explain(refusal: Refusal): string {
     case "NOT_FOUND":
       return messages.notFound.description;
   }
+}
+
+export type SaleInput = Record<keyof typeof sellGameSchema.shape, string>;
+
+type SaleRefusal = { ok: false; errors: Partial<SaleInput>; message?: string };
+
+/** What the store will record. A known game keeps its own details and price. */
+export type SalePreview = Sale & { storePrice: number; isKnown: boolean };
+
+const unexpectedSale: SaleRefusal = {
+  ok: false,
+  errors: {},
+  message: messages.sell.unexpected,
+};
+
+/** Only reads data, so the visitor can check the sale before confirming it. */
+export async function previewSale(
+  input: SaleInput,
+): Promise<{ ok: true; preview: SalePreview } | SaleRefusal> {
+  const parsed = parseSale(input);
+  if (!parsed.ok) return parsed;
+  const { sale } = parsed;
+  try {
+    const known = await findGame(db, sale);
+    const game = known ?? sale;
+    return {
+      ok: true,
+      preview: {
+        title: game.title,
+        console: game.console,
+        genre: game.genre,
+        publisher: game.publisher,
+        releaseYear: game.releaseYear,
+        offerPrice: sale.offerPrice,
+        storePrice: known?.price ?? calculateResalePrice(sale.offerPrice),
+        isKnown: Boolean(known),
+      },
+    };
+  } catch (error) {
+    console.error(error);
+    return unexpectedSale;
+  }
+}
+
+export async function sellGame(
+  input: SaleInput,
+): Promise<{ ok: true; gameId: number; amount: number } | SaleRefusal> {
+  const parsed = parseSale(input);
+  if (!parsed.ok) return parsed;
+  try {
+    const { gameId } = await sellToStore(db, parsed.sale);
+    return { ok: true, gameId, amount: parsed.sale.offerPrice };
+  } catch (error) {
+    console.error(error);
+    return unexpectedSale;
+  }
+}
+
+function parseSale(input: SaleInput): { ok: true; sale: Sale } | SaleRefusal {
+  const parsed = sellGameSchema.safeParse(input);
+  if (parsed.success) return { ok: true, sale: parsed.data };
+
+  const errors: Partial<SaleInput> = {};
+  for (const { path, message } of parsed.error.issues) {
+    errors[path[0] as keyof SaleInput] ??= message;
+  }
+  return { ok: false, errors };
 }

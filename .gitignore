@@ -23,10 +23,8 @@ next-env.d.ts
 # Vercel
 .vercel
 
-# Legacy Java build output and IDE files
-/legacy-java/out/
-/legacy-java/.idea/
-*.iml
+# Original Java Swing version: local only
+/legacy-java/
 
 # Planning documents and their PDF generator: local only
 /docs/

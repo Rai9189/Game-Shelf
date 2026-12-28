@@ -8,22 +8,33 @@ const { nav } = messages;
 
 /** Marks the current section. Game pages belong to the catalog. */
 export function MainNav() {
-  const pathname = usePathname();
-  const isGamePage = pathname.startsWith("/games/");
-  return <MainNavLinks catalog={pathname === "/" ? "page" : isGamePage ? "true" : undefined} />;
+  return <MainNavLinks pathname={usePathname()} />;
 }
 
-export function MainNavLinks({ catalog }: { catalog?: "page" | "true" }) {
+export function MainNavLinks({ pathname }: { pathname?: string }) {
+  const isGamePage = pathname?.startsWith("/games/");
   return (
     <nav aria-label={nav.label} className="flex gap-5 sm:ml-auto">
-      <Link href="/" aria-current={catalog} className="group flex min-h-11 items-center">
-        <span className="border-b-2 border-transparent group-aria-[current]:border-current group-aria-[current]:font-semibold">
-          {nav.catalog}
-        </span>
-      </Link>
-      {/* These become links once their pages exist. */}
-      <span className="flex min-h-11 items-center">{nav.sell}</span>
+      <NavLink href="/" current={pathname === "/" ? "page" : isGamePage ? "true" : undefined}>
+        {nav.catalog}
+      </NavLink>
+      <NavLink href="/sell" current={pathname === "/sell" ? "page" : undefined}>
+        {nav.sell}
+      </NavLink>
+      {/* This becomes a link once its page exists. */}
       <span className="flex min-h-11 items-center">{nav.history}</span>
     </nav>
+  );
+}
+
+type NavLinkProps = { href: "/" | "/sell"; current?: "page" | "true"; children: string };
+
+function NavLink({ href, current, children }: NavLinkProps) {
+  return (
+    <Link href={href} aria-current={current} className="group flex min-h-11 items-center">
+      <span className="border-b-2 border-transparent group-aria-[current]:border-current group-aria-[current]:font-semibold">
+        {children}
+      </span>
+    </Link>
   );
 }
