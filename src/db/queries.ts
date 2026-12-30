@@ -1,7 +1,8 @@
 import { and, asc, desc, eq, or, sql, type SQL } from "drizzle-orm";
 import type { CatalogFilters } from "@/lib/catalog";
+import type { HistoryFilter } from "@/lib/history";
 import type { Database } from "./client";
-import { games, type Game } from "./schema";
+import { games, transactions, type Game, type Transaction } from "./schema";
 
 const byTitle = [sql`${games.title} collate nocase`, asc(games.console)];
 
@@ -44,6 +45,22 @@ export async function findGame(
 ): Promise<Game | undefined> {
   const [found] = await db.select().from(games).where(isSameGame(game));
   return found;
+}
+
+/** Newest first. The id decides between transactions in the same second. */
+export function listTransactions(
+  db: Database,
+  filter: HistoryFilter,
+  limit: number,
+): Promise<Transaction[]> {
+  const type = { all: undefined, bought: "BUY", sold: "SELL" } as const;
+  const wanted = type[filter];
+  return db
+    .select()
+    .from(transactions)
+    .where(wanted && eq(transactions.type, wanted))
+    .orderBy(desc(transactions.createdAt), desc(transactions.id))
+    .limit(limit);
 }
 
 function matchesWord(word: string) {
