@@ -2,7 +2,7 @@
 
 A web app for browsing a game catalog, buying games, and selling them to the store. It is a rewrite of my Java Swing lab course final project as a fullstack app with Next.js and TypeScript.
 
-> **Status:** in progress. Visitors can browse the catalog, buy games, and sell games to the store. The transaction history page is not built yet.
+> **Status:** in progress. Visitors can browse the catalog, buy games, sell games to the store, and see the transaction history.
 
 ## Getting started
 
