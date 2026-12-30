@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatRupiah, parseRupiah } from "@/lib/format";
+import { formatDateTime, formatRupiah, parseRupiah } from "@/lib/format";
 
 describe("formatRupiah", () => {
   it.each([
@@ -9,6 +9,15 @@ describe("formatRupiah", () => {
     [1_250_000, "Rp1.250.000"],
   ])("formats %i as %s", (value, expected) => {
     expect(formatRupiah(value)).toBe(expected);
+  });
+});
+
+describe("formatDateTime", () => {
+  it.each([
+    ["2026-12-28T13:15:00Z", "28 Dec 2026, 20.15"],
+    ["2026-12-31T17:05:00Z", "1 Jan 2027, 00.05"],
+  ])("shows %s in Jakarta time", (date, expected) => {
+    expect(formatDateTime(new Date(date))).toBe(expected);
   });
 });
 

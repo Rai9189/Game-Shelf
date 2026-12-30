@@ -21,13 +21,18 @@ export function MainNavLinks({ pathname }: { pathname?: string }) {
       <NavLink href="/sell" current={pathname === "/sell" ? "page" : undefined}>
         {nav.sell}
       </NavLink>
-      {/* This becomes a link once its page exists. */}
-      <span className="flex min-h-11 items-center">{nav.history}</span>
+      <NavLink href="/transactions" current={pathname === "/transactions" ? "page" : undefined}>
+        {nav.history}
+      </NavLink>
     </nav>
   );
 }
 
-type NavLinkProps = { href: "/" | "/sell"; current?: "page" | "true"; children: string };
+type NavLinkProps = {
+  href: "/" | "/sell" | "/transactions";
+  current?: "page" | "true";
+  children: string;
+};
 
 function NavLink({ href, current, children }: NavLinkProps) {
   return (

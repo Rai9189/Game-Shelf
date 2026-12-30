@@ -69,9 +69,16 @@ export function BuyForm({ game }: { game: Pick<Game, "id" | "price" | "stock"> }
             <p>{text.soldOut}</p>
           )}
         </div>
-        <Link href="/" className="mt-1 inline-flex min-h-11 items-center underline">
-          {text.browse}
-        </Link>
+        <div className="mt-1 flex flex-wrap gap-x-6">
+          <Link href="/" className="inline-flex min-h-11 items-center underline">
+            {text.browse}
+          </Link>
+          {result.ok && (
+            <Link href="/transactions" className="inline-flex min-h-11 items-center underline">
+              {text.history}
+            </Link>
+          )}
+        </div>
       </div>
     );
   }
